@@ -58,6 +58,35 @@ class AdminPanelAccessTest extends TestCase
             ->assertOk();
     }
 
+    public function test_unverified_users_are_redirected_to_the_email_verification_prompt(): void
+    {
+        $user = User::factory()->unverified()->create();
+
+        $this->actingAs($user)
+            ->get('/dashboard')
+            ->assertRedirect('/dashboard/email-verification/prompt');
+    }
+
+    public function test_users_can_access_their_profile_page(): void
+    {
+        $user = User::factory()->create();
+
+        $this->actingAs($user)
+            ->get('/dashboard/profile')
+            ->assertOk()
+            ->assertSee('Email address')
+            ->assertSee('Password');
+    }
+
+    public function test_the_dashboard_user_menu_links_to_the_profile_page(): void
+    {
+        $user = User::factory()->create();
+
+        $this->actingAs($user)
+            ->get('/dashboard')
+            ->assertSee(route('filament.dashboard.auth.profile'));
+    }
+
     private function createUserWithRole(string $role): User
     {
         Role::create(['name' => $role, 'guard_name' => 'web']);
