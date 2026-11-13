@@ -20,7 +20,7 @@ class ContactsRelationManager extends RelationManager
 
     public function form(Schema $schema): Schema
     {
-        return ContactForm::configure($schema);
+        return ContactForm::configure($schema, includeClient: false);
     }
 
     public function table(Table $table): Table
