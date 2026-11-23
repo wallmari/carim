@@ -6,6 +6,7 @@ use App\Filament\Resources\Messages\Pages\CreateMessage;
 use App\Filament\Resources\Messages\Pages\EditMessage;
 use App\Filament\Resources\Messages\Pages\ListMessages;
 use App\Filament\Resources\Messages\Pages\ViewMessage;
+use App\Filament\Resources\Messages\RelationManagers\ChainRelationManager;
 use App\Filament\Resources\Messages\Schemas\MessageForm;
 use App\Filament\Resources\Messages\Schemas\MessageInfolist;
 use App\Filament\Resources\Messages\Tables\MessagesTable;
@@ -42,7 +43,7 @@ class MessageResource extends Resource
     public static function getRelations(): array
     {
         return [
-            //
+            ChainRelationManager::class,
         ];
     }
 

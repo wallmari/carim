@@ -9,6 +9,7 @@ enum MessageStatus: string implements HasColor, HasLabel
 {
     case New = 'new';
     case WaitingForReply = 'waiting_for_reply';
+    case Responded = 'responded';
     case Closed = 'closed';
 
     public function getLabel(): string
@@ -16,6 +17,7 @@ enum MessageStatus: string implements HasColor, HasLabel
         return match ($this) {
             self::New => 'New',
             self::WaitingForReply => 'Waiting for reply',
+            self::Responded => 'Responded',
             self::Closed => 'Closed',
         };
     }
@@ -25,6 +27,7 @@ enum MessageStatus: string implements HasColor, HasLabel
         return match ($this) {
             self::New => 'info',
             self::WaitingForReply => 'warning',
+            self::Responded => 'success',
             self::Closed => 'success',
         };
     }

@@ -13,10 +13,19 @@ class MessageInfolist
         return $schema
             ->components([
                 TextEntry::make('subject'),
+                TextEntry::make('from_address')
+                    ->label('From address')
+                    ->placeholder('-'),
+                TextEntry::make('identity.name')
+                    ->label('Identity')
+                    ->placeholder('-'),
                 TextEntry::make('body')
                     ->columnSpanFull(),
                 TextEntry::make('status')
                     ->badge(),
+                TextEntry::make('parent.subject')
+                    ->label('Parent message')
+                    ->placeholder('Head of chain'),
                 TextEntry::make('contact.last_name')
                     ->label('Contact')
                     ->formatStateUsing(fn (Message $record): ?string => $record->contact
@@ -29,7 +38,6 @@ class MessageInfolist
                 TextEntry::make('updated_at')
                     ->dateTime()
                     ->placeholder('-'),
-                MessageSourceSection::make(),
             ]);
     }
 }
