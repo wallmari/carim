@@ -41,6 +41,10 @@ class RolesAndPermissionsSeeder extends Seeder
             'create_roles',
             'update_roles',
             'delete_roles',
+            'view_imap_connections',
+            'create_imap_connections',
+            'update_imap_connections',
+            'delete_imap_connections',
         ];
 
         foreach ($permissions as $permission) {
