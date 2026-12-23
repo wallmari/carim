@@ -154,7 +154,7 @@ class CheckImapMailboxesTest extends TestCase
         $failingConnection->refresh();
 
         $this->assertNotNull($failingConnection->last_checked_at);
-        $this->assertSame('Connection failed: Connection refused', $failingConnection->last_checked_status);
+        $this->assertSame('Failed: Connection refused', $failingConnection->last_checked_status);
     }
 
     public function test_it_builds_a_client_from_the_stored_credentials(): void

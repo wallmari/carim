@@ -6,6 +6,7 @@ use App\Models\Contact;
 use App\Models\ImapConnection;
 use App\Models\Message;
 use RuntimeException;
+use Throwable;
 use Webklex\PHPIMAP\Address;
 use Webklex\PHPIMAP\Message as ImapMessage;
 
@@ -13,15 +14,17 @@ class ImapMailboxImporter
 {
     public function __construct(private readonly ImapClientFactory $clientFactory) {}
 
-    /**
-     * Import all unread messages from the connection's inbox.
-     *
-     * @return int The number of messages that were imported.
-     */
-    public function import(ImapConnection $connection): int
+    public function import(ImapConnection $connection): ImapImportResult
     {
-        $client = $this->clientFactory->make($connection);
-        $client->connect();
+        $imported = 0;
+        $transientErrors = [];
+
+        try {
+            $client = $this->clientFactory->make($connection);
+            $client->connect();
+        } catch (Throwable $e) {
+            return ImapImportResult::permanentFailure($e);
+        }
 
         try {
             $folder = $client->getFolder('INBOX');
@@ -32,17 +35,24 @@ class ImapMailboxImporter
 
             $messages = $folder->query()->whereUnseen()->leaveUnread()->get();
 
-            $imported = 0;
-
             foreach ($messages as $message) {
-                if ($this->importMessage($connection, $message)) {
-                    $imported++;
-                }
+                try {
+                    if ($this->importMessage($connection, $message)) {
+                        $imported++;
+                    }
 
-                $message->setFlag('Seen');
+                    $message->setFlag('Seen');
+                } catch (Throwable $e) {
+                    $transientErrors[] = $e;
+                }
             }
 
-            return $imported;
+            return new ImapImportResult(
+                importedCount: $imported,
+                transientErrors: $transientErrors,
+            );
+        } catch (Throwable $e) {
+            return ImapImportResult::permanentFailure($e);
         } finally {
             $client->disconnect();
         }

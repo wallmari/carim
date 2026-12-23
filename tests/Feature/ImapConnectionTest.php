@@ -288,6 +288,7 @@ class ImapConnectionTest extends TestCase
 
         $connection = ImapConnection::factory()->create([
             'hostname' => 'imap.example.com',
+            'port' => 993,
             'username' => 'john@example.com',
             'password' => 'plain-text-secret',
             'security' => ImapConnectionSecurity::StartTls,

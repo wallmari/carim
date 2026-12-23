@@ -5,6 +5,7 @@ namespace App\Filament\Clusters\Settings\Resources\ImapConnections;
 use App\Filament\Clusters\Settings\Resources\ImapConnections\Pages\CreateImapConnection;
 use App\Filament\Clusters\Settings\Resources\ImapConnections\Pages\EditImapConnection;
 use App\Filament\Clusters\Settings\Resources\ImapConnections\Pages\ListImapConnections;
+use App\Filament\Clusters\Settings\Resources\ImapConnections\RelationManagers\ErrorLogsRelationManager;
 use App\Filament\Clusters\Settings\Resources\ImapConnections\Schemas\ImapConnectionForm;
 use App\Filament\Clusters\Settings\Resources\ImapConnections\Tables\ImapConnectionsTable;
 use App\Filament\Clusters\Settings\SettingsCluster;
@@ -42,7 +43,7 @@ class ImapConnectionResource extends Resource
     public static function getRelations(): array
     {
         return [
-            //
+            ErrorLogsRelationManager::class,
         ];
     }
 
